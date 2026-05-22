@@ -642,7 +642,7 @@ function renderPipeline() {
 
 /* ── BOTTLENECK ──────────────────────────────────── */
 function renderBN() {
-  var critical = DATA.bottlenecks.filter(function(b){ return b.stage !== 'STOCK' && b.avg_dwell_hours > 72; });
+  var critical = DATA.bottlenecks.filter(function(b){ return b.stage !== 'STOCK' && b.stage !== 'READY' && b.avg_dwell_hours > 72; });
   var max = Math.max.apply(null, critical.map(function(b){ return b.avg_dwell_hours; }).concat([1]));
   document.getElementById('bnSummaryTag').textContent = critical.length + ' critical stages';
 
